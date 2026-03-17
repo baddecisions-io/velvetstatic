@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>VELVET STATIC</title>
+  <style>
+    :root {
+      --bg: #0c0c11;
+      --bg2: #14141d;
+      --panel: rgba(26, 26, 36, 0.88);
+      --panel2: rgba(35, 35, 52, 0.88);
+      --text: #f1f1f5;
+      --muted: #a6a6b7;
+      --line: rgba(255,255,255,0.1);
+      --accent: #9d7bff;
+      --accent2: #39d0c7;
+      --accent3: #ff5ca8;
+      --shadow: rgba(0,0,0,0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(157,123,255,0.16), transparent 22%),
+        radial-gradient(circle at 80% 25%, rgba(57,208,199,0.12), transparent 18%),
+        radial-gradient(circle at 70% 80%, rgba(255,92,168,0.10), transparent 22%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .background-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.2) 0px,
+          rgba(255,255,255,0.2) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      z-index: 1;
+    }
+
+    .floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .floater {
+      position: absolute;
+      opacity: 0.14;
+      filter: saturate(1.05) contrast(1.05);
+      will-change: transform;
+    }
+
+    .floater img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 4px solid rgba(255,255,255,0.8);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(2px);
+      border-radius: 14px;
+    }
+
+    .floater::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 16px;
+      width: 38px;
+      height: 12px;
+      background: rgba(255,255,255,0.55);
+      transform: rotate(-18deg);
+      border-radius: 3px;
+    }
+
+    .f1 {
+      width: 140px;
+      top: 8%;
+      left: -8%;
+      animation: drift1 28s ease-in-out infinite alternate;
+    }
+
+    .f2 {
+      width: 180px;
+      top: 58%;
+      right: -10%;
+      animation: drift2 32s ease-in-out infinite alternate;
+    }
+
+    .f3 {
+      width: 120px;
+      top: 70%;
+      left: 10%;
+      animation: drift3 26s ease-in-out infinite alternate;
+    }
+
+    .f4 {
+      width: 150px;
+      top: 16%;
+      right: 12%;
+      animation: drift4 30s ease-in-out infinite alternate;
+    }
+
+    .f5 {
+      width: 100px;
+      top: 36%;
+      left: 62%;
+      animation: drift5 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0%   { transform: translate(0, 0) rotate(-9deg); }
+      100% { transform: translate(48vw, 52vh) rotate(5deg); }
+    }
+
+    @keyframes drift2 {
+      0%   { transform: translate(0, 0) rotate(8deg); }
+      100% { transform: translate(-58vw, -38vh) rotate(-3deg); }
+    }
+
+    @keyframes drift3 {
+      0%   { transform: translate(0, 0) rotate(-12deg); }
+      100% { transform: translate(62vw, -46vh) rotate(8deg); }
+    }
+
+    @keyframes drift4 {
+      0%   { transform: translate(0, 0) rotate(10deg); }
+      100% { transform: translate(-40vw, 56vh) rotate(-4deg); }
+    }
+
+    @keyframes drift5 {
+      0%   { transform: translate(0, 0) rotate(-5deg); }
+      100% { transform: translate(-24vw, 22vh) rotate(9deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .topline .signal {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00d16f;
+      box-shadow: 0 0 10px #00d16f;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.25);
+        opacity: 0.75;
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-main {
+      position: relative;
+      min-height: 420px;
+      background:
+        linear-gradient(135deg, rgba(157,123,255,0.18), rgba(57,208,199,0.08)),
+        rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px var(--shadow);
+      backdrop-filter: blur(8px);
+      padding: 22px;
+    }
+
+    .hero-logo {
+      width: 110px;
+      margin-bottom: 16px;
+      transform: rotate(-6deg);
+    }
+
+    .hero-logo img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      border: 3px solid rgba(255,255,255,0.8);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.28);
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      max-width: 8ch;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-top: 16px;
+      margin-bottom: 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-photos {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .photo-card {
+      position: absolute;
+      width: 180px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .photo-a {
+      top: 26px;
+      right: 28px;
+      transform: rotate(7deg);
+    }
+
+    .photo-b {
+      bottom: 26px;
+      right: 90px;
+      transform: rotate(-9deg);
+      width: 160px;
+    }
+
+    .strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 14px 30px var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -20px -20px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(157,123,255,0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .panel.skew-left {
+      transform: rotate(-1.1deg);
+    }
+
+    .panel.skew-right {
+      transform: rotate(1deg);
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent2);
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      color: white;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: bold;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.22);
+    }
+
+    .button.alt {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .button:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .quote {
+      font-style: italic;
+      color: var(--text);
+      border-left: 3px solid var(--accent3);
+      padding-left: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .mini-list li {
+      margin-bottom: 8px;
+    }
+
+    .track-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .track {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .track:hover {
+      transform: translateX(4px);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .track strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .track small {
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .shoutbox {
+      display: grid;
+      gap: 10px;
+    }
+
+    .shout {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px dashed rgba(255,255,255,0.14);
+    }
+
+    .shout strong {
+      color: var(--accent2);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .embed-wrap {
+      border-radius: 20px;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      padding: 30px 16px;
+      color: var(--muted);
+      position: relative;
+      z-index: 6;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .layout-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .photo-a {
+        width: 130px;
+        right: 14px;
+        top: 18px;
+      }
+
+      .photo-b {
+        width: 120px;
+        right: 20px;
+        bottom: 18px;
+      }
+
+      .hero-main {
+        min-height: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-noise"></div>
+
+  <div class="floaters" aria-hidden="true">
+    <div class="floater f1"><img src="images/artist1.jpg" alt=""></div>
+    <div class="floater f2"><img src="images/artist2.jpg" alt=""></div>
+    <div class="floater f3"><img src="images/logo.jpg" alt=""></div>
+    <div class="floater f4"><img src="images/artist1.jpg" alt=""></div>
+    <div class="floater f5"><img src="images/logo.jpg" alt=""></div>
+  </div>
+
+  <main class="page">
+    <div class="topline">
+      <div>velvet static // dj / producer //</div>
+      <div class="signal"><span class="dot"></span> online now</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-main">
+        <div class="hero-logo">
+          <img src="images/logo.jpg" alt="Velvet Static logo">
+        </div>
+
+        <div class="hero-kicker">night drive pressure music</div>
+        <h1>VELVET STATIC</h1>
+        <p>
+          Velvet Static sits somewhere between late-night club pressure, chrome-finish synths,
+          and the sort of DJ set that feels a bit too confident for its own good.
+        </p>
+
+        <div class="hero-tags">
+          <div class="tag">dj / producer</div>
+          <div class="tag">dark club edits</div>
+          <div class="tag">after-hours energy</div>
+          <div class="tag">totally real</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="button" href="#">soundcloud</a>
+          <a class="button alt" href="#">instagram</a>
+          <a class="button alt" href="#">bookings</a>
+        </div>
+
+        <div class="hero-photos">
+          <div class="photo-card photo-a">
+            <img src="images/artist1.jpg" alt="Velvet Static portrait one">
+          </div>
+          <div class="photo-card photo-b">
+            <img src="images/artist2.jpg" alt="Velvet Static portrait two">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel skew-right">
+        <h2>portfolio piece</h2>
+        <p>
+          This example is a stronger visual direction than a simpler artist site. It still functions
+          as a one-page layout, but feels more custom, branded, and premium, this could be you!
+        </p>
+        <ul class="mini-list">
+          <li>more editorial / visual layout</li>
+          <li>a darker colour palette choice</li>
+          <li>more layered assets and movement</li>
+          <li>gets the job done in style</li>
+        </ul>
+        <div class="quote">
+          good for creators who want “something a bit more serious” without losing personality.
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="panel skew-left">
+        <h3>about</h3>
+        <p>
+          Based somewhere between Manchester, Berlin and a made-up afterparty that should not still be open,
+          Velvet Static makes sleek, dramatic club music with enough weirdness to stop it becoming too polished.
+        </p>
+        <p>
+          The page is visual-brand focused: logo, mood, character, and atmosphere first — links second.
+        </p>
+        <div class="badge-row">
+          <div class="badge">visual-first</div>
+          <div class="badge">brand-heavy</div>
+          <div class="badge">portfolio example</div>
+          <div class="badge">high-personality</div>
+        </div>
+      </div>
+
+      <div class="panel skew-right">
+        <h3>current nonsense</h3>
+        <div class="shoutbox">
+          <div class="shout">
+            <strong>status</strong>
+            building a club edit that is definitely “almost done”
+          </div>
+          <div class="shout">
+            <strong>mood</strong>
+            suspiciously dramatic about a hi-hat loop
+          </div>
+          <div class="shout">
+            <strong>currently listening</strong>
+            a reference track that is making everything worse
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <div class="panel skew-left">
+        <h3>selected tracks</h3>
+        <div class="track-stack">
+          <div class="track">
+            <strong>Chrome Veins</strong>
+            <small>cold synth pressure / 137 bpm / peak time regret</small>
+          </div>
+          <div class="track">
+            <strong>Velour Damage</strong>
+            <small>club tool / vocal fragments / dangerous confidence</small>
+          </div>
+          <div class="track">
+            <strong>Exit Through Neon</strong>
+            <small>after-hours closer / slightly emotional / not by choice</small>
+          </div>
+          <div class="track">
+            <strong>Soft Threat</strong>
+            <small>percussion-forward / mirrorball paranoia</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel skew-right">
+        <h3>guestbook energy</h3>
+        <div class="shoutbox">
+          <div class="shout">
+            <strong>club promoter 03</strong>
+            this feels expensive in a worrying way
+          </div>
+          <div class="shout">
+            <strong>anonymous dj</strong>
+            played one track and now my USB looks underdressed
+          </div>
+          <div class="shout">
+            <strong>forum user 2008</strong>
+            too glossy. mean that as a compliment somehow
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="panel skew-right">
+        <h3>latest drop</h3>
+        <div class="embed-wrap">
+          <p style="margin-top:0;">
+            This could hold a SoundCloud embed, release teaser, event flyer, or streaming smart link.
+          </p>
+          <p style="margin-bottom:0;">
+            For you, this is the section that turns the page from “looks cool” into “actually useful.”
+          </p>
+        </div>
+      </div>
+
+      <div class="panel skew-left">
+        <h3>links</h3>
+        <div class="track-stack">
+          <div class="track">
+            <strong>soundcloud</strong>
+            <small>unfinished tools, edits, suspicious confidence</small>
+          </div>
+          <div class="track">
+            <strong>instagram</strong>
+            <small>flyers, snippets, grayscale nonsense</small>
+          </div>
+          <div class="track">
+            <strong>bookings</strong>
+            <small>late slots preferred, bad ideas welcome</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      bad decisions © 2026  
+      made with html & bad decisions
+    </div>
+  </main>
+
+</body>
+</html>
